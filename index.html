@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>💰 Expense Tracker</h1>
+      <p>Manage your money smartly!</p>
+    </header>
+
+    <section class="summary">
+      <div class="card balance">
+        <h3>Total Balance</h3>
+        <h2 id="balance">₹0.00</h2>
+      </div>
+
+      <div class="card income">
+        <h3>Total Income</h3>
+        <h2 id="income">₹0.00</h2>
+      </div>
+
+      <div class="card expense">
+        <h3>Total Expenses</h3>
+        <h2 id="expense">₹0.00</h2>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>Add Transaction</h2>
+
+      <form id="transactionForm">
+        <input
+          type="text"
+          id="description"
+          placeholder="Description"
+          maxlength="60"
+          required
+        >
+
+        <input
+          type="number"
+          id="amount"
+          placeholder="Amount (₹)"
+          min="0.01"
+          step="0.01"
+          required
+        >
+
+        <select id="type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+
+        <select id="category">
+          <option value="Food">Food</option>
+          <option value="Travel">Travel</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Education">Education</option>
+          <option value="Bills">Bills</option>
+          <option value="Salary">Salary</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <input type="date" id="date" required>
+
+        <button type="submit">Add Transaction</button>
+      </form>
+    </section>
+
+    <section class="history">
+      <h2>Transaction History</h2>
+      <div id="transactionList"></div>
+    </section>
+
+    <section class="chart-section">
+      <h2>Expense Breakdown</h2>
+      <div class="chart-container">
+        <canvas id="expenseChart"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
