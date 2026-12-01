@@ -1,3 +1,7 @@
+/* ==================================
+   1. GLOBAL STYLING
+================================== */
+
 * {
   margin: 0;
   padding: 0;
@@ -5,151 +9,502 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f2f5f9;
-  color: #222;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f2f5fa;
+  color: #263248;
   padding: 25px;
 }
 
 .container {
-  max-width: 950px;
+  max-width: 1050px;
   margin: auto;
 }
 
-header {
-  text-align: center;
-  margin-bottom: 30px;
+button,
+input,
+select {
+  font: inherit;
 }
 
-header h1 {
+
+/* ==================================
+   2. HEADER
+================================== */
+
+.header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.logo {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: 30px;
   color: #243b65;
   margin-bottom: 8px;
 }
 
-header p {
-  color: #666;
+.header p {
+  color: #7a8495;
+  font-size: 15px;
 }
+
+
+/* ==================================
+   3. DASHBOARD SUMMARY
+================================== */
 
 .summary {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 20px;
   margin-bottom: 25px;
 }
 
 .card {
   background: white;
   padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #00000010;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid transparent;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card-icon {
+  font-size: 25px;
+  margin-bottom: 12px;
 }
 
 .card h3 {
-  font-size: 15px;
+  font-size: 14px;
+  color: #7a8495;
   margin-bottom: 12px;
-  color: #666;
 }
 
 .card h2 {
-  font-size: 25px;
+  font-size: 27px;
+  overflow-wrap: anywhere;
 }
 
-.income h2 {
+.balance-card {
+  border-left-color: #3158a5;
+}
+
+.income-card {
+  border-left-color: #16a36a;
+}
+
+.income-card h2 {
   color: #16a36a;
 }
 
-.expense h2 {
+.expense-card {
+  border-left-color: #dc4545;
+}
+
+.expense-card h2 {
   color: #dc4545;
 }
 
-.form-section,
-.history,
-.chart-section {
+
+/* ==================================
+   4. COMMON SECTION DESIGN
+================================== */
+
+.section {
   background: white;
   padding: 25px;
-  border-radius: 12px;
+  border-radius: 14px;
   margin-bottom: 25px;
-  box-shadow: 0 3px 12px #00000010;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
-section h2 {
-  margin-bottom: 18px;
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 23px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
   color: #243b65;
+  margin-bottom: 6px;
 }
 
-form {
+.section-heading p {
+  color: #8791a1;
+  font-size: 13px;
+}
+
+.heading-icon {
+  font-size: 25px;
+}
+
+
+/* ==================================
+   5. FORM STYLING
+================================== */
+
+#transactionForm {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 17px;
 }
 
-input, select, button {
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 7px;
-  font-size: 14px;
-  width: 100%;
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
+
+.form-group label,
+.filter-group label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #48556b;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce1e9;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: #263248;
+  transition: border 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: #3158a5;
+  box-shadow: 0 0 0 3px rgba(49, 88, 165, 0.1);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+
+/* ==================================
+   6. BUTTONS
+================================== */
 
 button {
-  background: #3158a5;
-  color: white;
+  padding: 12px 17px;
   border: none;
+  border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
+  transition: background 0.2s, transform 0.2s;
 }
 
 button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn {
+  background: #3158a5;
+  color: white;
+}
+
+.primary-btn:hover {
   background: #203f7c;
 }
+
+.secondary-btn {
+  background: #e9edf5;
+  color: #34445f;
+}
+
+.secondary-btn:hover {
+  background: #dce3ef;
+}
+
+.export-btn {
+  background: #16875b;
+  color: white;
+}
+
+.export-btn:hover {
+  background: #106c47;
+}
+
+.edit-btn {
+  background: #e9a23b;
+  color: white;
+  padding: 8px 11px;
+  margin: 3px;
+}
+
+.edit-btn:hover {
+  background: #c88723;
+}
+
+.delete-btn {
+  background: #dc4545;
+  color: white;
+  padding: 8px 11px;
+  margin: 3px;
+}
+
+.delete-btn:hover {
+  background: #b72e2e;
+}
+
+
+/* ==================================
+   7. BUDGET SECTION
+================================== */
+
+.budget-form {
+  display: flex;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.budget-form .form-group {
+  flex: 1;
+}
+
+.budget-form button {
+  min-width: 130px;
+}
+
+#budgetStatus {
+  padding-top: 5px;
+}
+
+.budget-message {
+  font-size: 14px;
+  color: #647187;
+  margin: 12px 0;
+}
+
+.budget-progress {
+  width: 100%;
+  height: 15px;
+  background: #e7eaf0;
+  border-radius: 30px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 30px;
+  transition: width 0.4s ease;
+}
+
+.budget-warning {
+  color: #dc4545;
+  font-weight: bold;
+}
+
+.budget-success {
+  color: #16875b;
+  font-weight: bold;
+}
+
+
+/* ==================================
+   8. TRANSACTION FILTER TOOLBAR
+================================== */
+
+.toolbar {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-group input {
+  width: 100%;
+}
+
+
+/* ==================================
+   9. TRANSACTION HISTORY
+================================== */
 
 .transaction {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid #eee;
+  padding: 16px 5px;
+  border-bottom: 1px solid #edf0f4;
 }
 
-.transaction small {
+.transaction:last-child {
+  border-bottom: none;
+}
+
+.transaction-details {
+  min-width: 0;
+}
+
+.transaction-details strong {
   display: block;
-  color: #777;
-  margin-top: 5px;
+  color: #263248;
+  overflow-wrap: anywhere;
 }
 
-.transaction .right {
-  text-align: right;
-}
-
-.delete-btn {
-  background: #dc4545;
-  padding: 7px 10px;
+.transaction-details small {
+  display: block;
+  color: #8993a2;
   margin-top: 6px;
-  width: auto;
 }
+
+.transaction-right {
+  display: flex;
+  align-items: end;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.transaction-amount {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.empty-message {
+  text-align: center;
+  color: #929baa;
+  padding: 30px 10px;
+}
+
+
+/* ==================================
+   10. CHART
+================================== */
 
 .chart-container {
   max-width: 450px;
+  height: 350px;
   margin: auto;
+  position: relative;
 }
 
-@media (max-width: 650px) {
+
+/* ==================================
+   11. FOOTER
+================================== */
+
+footer {
+  text-align: center;
+  padding: 20px 10px;
+  color: #8a94a3;
+  font-size: 13px;
+}
+
+
+/* ==================================
+   12. RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 700px) {
+
   body {
     padding: 12px;
   }
 
+  .header h1 {
+    font-size: 23px;
+  }
+
   .summary {
     grid-template-columns: 1fr;
+    gap: 13px;
   }
 
-  form {
+  .card {
+    padding: 20px;
+  }
+
+  .section {
+    padding: 17px;
+  }
+
+  #transactionForm {
     grid-template-columns: 1fr;
   }
 
-  .form-section,
-  .history,
-  .chart-section {
-    padding: 16px;
+  .full-width {
+    grid-column: auto;
   }
+
+  .budget-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .budget-form button {
+    width: 100%;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar button {
+    width: 100%;
+  }
+
+  .transaction {
+    align-items: flex-start;
+  }
+
+  .transaction-right {
+    align-items: flex-end;
+  }
+
+  .chart-container {
+    height: 290px;
+  }
+
+}
+
+@media (max-width: 400px) {
+
+  .transaction {
+    flex-direction: column;
+  }
+
+  .transaction-right {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .card h2 {
+    font-size: 23px;
+  }
+
 }
