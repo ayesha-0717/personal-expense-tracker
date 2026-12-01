@@ -37,8 +37,7 @@ personal income and expenses.
 - Backend database integration
 
 ## Author
-
-Your Name
+Ayesha Sayyed
 
 ## License
 
